@@ -1,0 +1,29 @@
+#include <stdio.h>
+
+int main() {
+    int n;
+    printf("Enter the size of the square matrix (N): ");
+    scanf("%d", &n);
+
+    int matrix[n][n];
+    int primarySum = 0, secondarySum = 0;
+
+    printf("Enter matrix elements:\n");
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++) {
+            scanf("%d", &matrix[i][j]);
+            
+            if (i == j) {
+                primarySum += matrix[i][j];
+            }
+            if (i + j == n - 1) {
+                secondarySum += matrix[i][j];
+            }
+        }
+    }
+
+    printf("\nPrimary diagonal sum = %d\n", primarySum);
+    printf("Secondary diagonal sum = %d\n", secondarySum);
+
+    return 0;
+}
